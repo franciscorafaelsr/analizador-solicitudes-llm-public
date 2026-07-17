@@ -1,0 +1,15 @@
+[
+  {
+    "id_solicitud": "DEMO-001",
+    "categoria_sugerida": "Soporte técnico",
+    "prioridad_sugerida": "Alta",
+    "sentimiento": "Negativo",
+    "resumen": "No puede acceder al panel por una sesión expirada.",
+    "datos_faltantes": ["navegador", "hora exacta del último acceso"],
+    "requiere_revision_humana": false,
+    "motivos_revision": [],
+    "justificacion": "El acceso está bloqueado y afecta la operación actual.",
+    "provider": "provider-example",
+    "cache_hit": false
+  }
+]

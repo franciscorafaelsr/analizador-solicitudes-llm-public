@@ -1,0 +1,30 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://example.invalid/schemas/request-input-v1.json",
+  "title": "Solicitud normalizada",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "id_solicitud",
+    "cliente",
+    "canal",
+    "fecha",
+    "descripcion",
+    "producto",
+    "ciudad"
+  ],
+  "properties": {
+    "id_solicitud": {"type": "string", "minLength": 1, "maxLength": 100},
+    "cliente": {"type": "string", "minLength": 1, "maxLength": 200},
+    "canal": {"type": "string", "minLength": 1, "maxLength": 50},
+    "fecha": {"type": "string", "format": "date-time"},
+    "descripcion": {"type": "string", "minLength": 1, "maxLength": 8000},
+    "producto": {"type": "string", "minLength": 1, "maxLength": 200},
+    "ciudad": {"type": "string", "minLength": 1, "maxLength": 100},
+    "prioridad_manual": {
+      "type": ["string", "null"],
+      "enum": ["Alta", "Media", "Baja", null]
+    },
+    "comentarios_adicionales": {"type": "string", "maxLength": 4000}
+  }
+}

@@ -1,0 +1,4 @@
+id_solicitud,cliente,canal,fecha,descripcion,producto,ciudad,prioridad_manual,comentarios_adicionales
+DEMO-001,Cliente Sintético A,email,2026-07-17T10:00:00Z,No puedo acceder al panel desde esta mañana,Portal web,Mérida,Alta,El mensaje indica sesión expirada
+DEMO-002,Cliente Sintético B,web,2026-07-17T10:05:00Z,Solicito una copia de la factura del mes anterior,Facturación digital,Puebla,Baja,
+DEMO-003,Cliente Sintético C,chat,2026-07-17T10:10:00Z,Quiero actualizar el domicilio de contacto,Cuenta empresarial,León,Media,Falta adjuntar comprobante
