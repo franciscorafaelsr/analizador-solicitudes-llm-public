@@ -1,0 +1,44 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://example.invalid/schemas/classification-output-v4.json",
+  "title": "Resultado de clasificación v4",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "categoria_sugerida",
+    "prioridad_sugerida",
+    "sentimiento",
+    "resumen",
+    "datos_faltantes",
+    "requiere_revision_humana",
+    "motivos_revision",
+    "justificacion"
+  ],
+  "properties": {
+    "categoria_sugerida": {
+      "type": "string",
+      "enum": [
+        "Soporte técnico",
+        "Facturación",
+        "Cancelación",
+        "Queja",
+        "Solicitud comercial",
+        "Actualización de datos",
+        "Otro"
+      ]
+    },
+    "prioridad_sugerida": {
+      "type": "string",
+      "enum": ["Alta", "Media", "Baja"]
+    },
+    "sentimiento": {
+      "type": "string",
+      "enum": ["Positivo", "Neutral", "Negativo", "Mixto"]
+    },
+    "resumen": {"type": "string", "maxLength": 150},
+    "datos_faltantes": {"type": "array", "items": {"type": "string"}},
+    "requiere_revision_humana": {"type": "boolean"},
+    "motivos_revision": {"type": "array", "items": {"type": "string"}},
+    "justificacion": {"type": "string", "maxLength": 600}
+  }
+}
