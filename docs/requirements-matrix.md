@@ -3,6 +3,9 @@
 | Requisito | Evidencia pública | Estado |
 |---|---|---|
 | Live demo visible | README y arquitectura | Cumple |
+| Backend evaluable | `reference_app/` y OpenAPI | Cumple como referencia acotada |
+| Docker reproducible | Dockerfile y Compose de ejemplo | Cumple |
+| CI | Workflow de lint, tests y build | Cumple |
 | Clasificación estructurada | Prompt y output schema | Cumple |
 | Categoría/prioridad/sentimiento | Prompt v4 | Cumple |
 | Revisión humana | Prompt, esquema y metodología | Cumple |
@@ -15,7 +18,7 @@
 | Evaluación reproducible | Dataset sintético y metodología | Muestra limitada |
 | Secret scanning | Registro de release | Cumple para historial limpio |
 | Licencia restrictiva | LICENSE y NOTICE | Cumple |
-| Implementación privada no publicada | Inventario del repositorio | Cumple |
+| Implementación privada no publicada | Separación explícita del showcase | Cumple |
 
 La matriz diferencia explícitamente evidencia, limitaciones y trabajo pendiente;
 no sustituye una auditoría independiente.
