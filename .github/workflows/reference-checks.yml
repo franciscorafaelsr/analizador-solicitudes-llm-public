@@ -1,0 +1,32 @@
+name: Reference implementation checks
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: reference_app/pyproject.toml
+
+      - name: Install reference application
+        run: pip install './reference_app[dev]'
+
+      - name: Lint
+        run: ruff check reference_app/app reference_app/tests
+
+      - name: Test
+        run: pytest reference_app/tests
+
+      - name: Build container
+        run: docker build -t solicitudes-reference ./reference_app

@@ -7,3 +7,8 @@ Thumbs.db
 !.env.example
 __pycache__/
 *.py[cod]
+.venv/
+.pytest_cache/
+.ruff_cache/
+build/
+*.egg-info/

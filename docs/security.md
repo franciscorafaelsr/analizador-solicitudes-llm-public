@@ -35,7 +35,8 @@ demo no debe considerarse una frontera productiva de seguridad.
 
 Este repositorio no contiene `.env`, SMTP, OTP productivo, claves, tokens,
 cookies, logs, base de datos, configuración de proxy, Docker de producción ni
-implementación reutilizable del backend/frontend.
+implementación productiva del backend/frontend. La API pública usa únicamente
+un mock determinista y no posee persistencia ni autenticación.
 
 ## Reporte responsable
 

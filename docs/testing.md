@@ -3,6 +3,15 @@
 La implementación privada alineada con esta documentación ejecutó 29 pruebas
 automatizadas en la validación del 2026-07-17.
 
+La implementación pública añade una suite independiente y ejecutable para CSV,
+contratos, prompt builder, clasificación mock, políticas y API. Se ejecuta con:
+
+```bash
+pip install './reference_app[dev]'
+pytest reference_app/tests
+ruff check reference_app/app reference_app/tests
+```
+
 ## Capas
 
 | Capa | Evidencia buscada |
@@ -28,4 +37,5 @@ automatizadas en la validación del 2026-07-17.
 
 Pytest y el build frontend pasan en la entrega alineada. Ruff y Pyright todavía
 reportan deuda heredada a nivel de repositorio privado; no se presentan como
-controles verdes hasta corregirla.
+controles verdes hasta corregirla. Ruff y Pytest sí son gates obligatorios para
+la implementación pública de referencia.

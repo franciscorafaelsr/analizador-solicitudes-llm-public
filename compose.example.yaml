@@ -1,0 +1,9 @@
+services:
+  reference-api:
+    build:
+      context: ./reference_app
+    ports:
+      - "8000:8000"
+    environment:
+      LLM_PROVIDER: mock
+    restart: unless-stopped
