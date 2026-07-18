@@ -18,3 +18,17 @@ def test_output_rejects_unknown_category() -> None:
                 "justificacion": "Prueba",
             }
         )
+
+
+def test_output_rejects_extra_fields() -> None:
+    with pytest.raises(ValidationError, match="extra_forbidden"):
+        AnalysisOutput.model_validate(
+            {
+                "categoria_sugerida": "Otro",
+                "prioridad_sugerida": "Media",
+                "sentimiento": "Neutral",
+                "resumen": "Resumen",
+                "justificacion": "Prueba",
+                "campo_inventado": "no permitido",
+            }
+        )

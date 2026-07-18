@@ -17,25 +17,32 @@ longitudes. Un archivo inválido termina aquí.
 
 ### 2. Normalización
 
-Se estabilizan espacios, mayúsculas y representaciones equivalentes. Palabras
-como “no”, “nunca”, “sin” y “tampoco” se conservan porque cambian el sentido.
+Se aplica Unicode NFKC, normalización de espacios y eliminación controlada de
+caracteres de control. Se mantiene el texto original validado y una versión
+normalizada para el prompt. Una representación canónica adicional se usa solo
+para comparación: no reemplaza el texto enviado al clasificador.
+
+No se eliminan stopwords. Palabras como “no”, “nunca”, “sin” y “tampoco” se
+conservan porque cambian el sentido y, por tanto, el fingerprint.
 
 ### 3. Seguridad y duplicidad
 
 Se detectan patrones de inyección y se clasifica la relación con registros
-anteriores como ID duplicado, contenido exacto o posible near duplicate.
+anteriores como ID duplicado, contenido exacto o posible near duplicate. La
+evidencia incluye tipo, similitud y solicitud relacionada cuando aplica.
 
 ### 4. Caché
 
-La clave conceptual incluye cliente, producto, descripción, comentarios,
+La clave ejecutable incluye cliente, producto, descripción, comentarios,
 prioridad manual y versiones de prompt, esquema y política. No incluye job,
 archivo ni identificadores incidentales. Solo se guardan resultados validados,
 post-política y considerados seguros.
 
 ### 5. Clasificación
 
-El router llama al primer proveedor saludable. Un error temporal puede activar
-fallback; un error de datos no debe multiplicar llamadas inútiles.
+La referencia llama al proveedor mock determinista mediante `PromptPackage`.
+El routing real permanece documentado como diseño: un error de datos no debe
+multiplicar llamadas inútiles.
 
 ### 6. Validación y política
 
@@ -45,6 +52,6 @@ inválida impiden cachear.
 
 ### 7. Persistencia y métricas
 
-Se guardan resultado, proveedor, modelo, tokens, latencias, evidencia de
-duplicidad, revisión humana y ahorro por caché. El resumen diferencia esperados,
-procesados, pendientes y motivo de finalización.
+La respuesta conserva proveedor, versiones, estimaciones de tokens, evidencia
+de duplicidad, revisión humana y ahorro por caché. Esta implementación usa
+estado en memoria limitado a una ejecución; no publica persistencia productiva.

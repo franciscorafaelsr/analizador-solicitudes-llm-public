@@ -9,11 +9,14 @@ INJECTION_PATTERNS = (
 )
 
 
+def has_prompt_injection(request: RequestInput) -> bool:
+    untrusted_text = f"{request.descripcion}\n{request.comentarios_adicionales}"
+    return any(pattern.search(untrusted_text) for pattern in INJECTION_PATTERNS)
+
+
 def apply_policy(request: RequestInput, output: AnalysisOutput) -> AnalysisOutput:
     reasons = list(output.motivos_revision)
-    untrusted_text = f"{request.descripcion}\n{request.comentarios_adicionales}"
-
-    if any(pattern.search(untrusted_text) for pattern in INJECTION_PATTERNS):
+    if has_prompt_injection(request):
         reasons.append("possible_prompt_injection")
 
     priority_conflict = (

@@ -6,13 +6,13 @@
 | Backend evaluable | `reference_app/` y OpenAPI | Cumple como referencia acotada |
 | Docker reproducible | Dockerfile y Compose de ejemplo | Cumple |
 | CI | Workflow de lint, tests y build | Cumple |
-| Clasificación estructurada | Prompt y output schema | Cumple |
+| Clasificación estructurada | `PromptPackage`, respuesta raw, adaptador y Pydantic | Cumple ejecutablemente |
 | Categoría/prioridad/sentimiento | Prompt v4 | Cumple |
 | Revisión humana | Prompt, esquema y metodología | Cumple |
 | CSV y límites | Input schema y ejemplo | Cumple en demo |
 | Multi-proveedor | Model routing | Cumple con variabilidad externa |
-| Ahorro de tokens | Token management | Cumple conceptualmente |
-| Caché y deduplicación | Metodología y pseudocódigo | Parcial; requiere auditoría continua |
+| Ahorro de tokens | Script, métricas por fila y resumen de archivo | Cumple como estimación reproducible |
+| Caché y deduplicación | Módulos ejecutables y pruebas adversariales | Cumple como referencia en memoria |
 | Seguridad frente a inyección | Security y casos adversariales | Cumple en profundidad defensiva |
 | Autenticación del demo | Security | Parcial; CAPTCHA pendiente |
 | Evaluación reproducible | Dataset sintético y metodología | Muestra limitada |

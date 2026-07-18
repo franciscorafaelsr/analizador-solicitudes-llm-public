@@ -1,8 +1,8 @@
 # Reference API
 
-Implementación ejecutable, determinista y acotada para revisar contratos,
-validación, prompt construction, políticas y API. No contiene código del live
-demo ni se conecta a proveedores LLM reales.
+Implementación ejecutable, determinista y acotada para revisar prompt
+engineering, normalización, respuesta raw, contratos, deduplicación, caché y
+métricas. No contiene código del live demo ni proveedores LLM reales.
 
 ## Ejecución local
 
@@ -20,4 +20,10 @@ Abre http://localhost:8000/docs para usar Swagger UI.
 ```bash
 ruff check app tests
 pytest
+```
+
+El comparador de prompts se ejecuta desde la raíz del repositorio:
+
+```bash
+python scripts/compare_prompt_versions.py --format json
 ```

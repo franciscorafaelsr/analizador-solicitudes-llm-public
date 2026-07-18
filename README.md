@@ -28,9 +28,12 @@ ni datos reales de clientes.
 
 - Validación Pydantic de entradas y salidas.
 - Lectura real de CSV con límites y errores seguros.
-- Separación entre system prompt y datos no confiables.
+- `PromptPackage` usado realmente por el clasificador, con system/user/schema.
 - Exclusión de identidad del mensaje enviado al clasificador.
-- Proveedor mock determinista con las categorías públicas.
+- Proveedor mock que devuelve JSON raw y adaptador que valida su contrato.
+- Unicode NFKC, normalización conservadora y fingerprints con negaciones.
+- Deduplicación, caché segura por ejecución y detección de near duplicates.
+- Métricas reproducibles de tokens aproximados y llamadas evitadas.
 - Políticas posteriores para prompt injection y conflictos de prioridad.
 - Endpoints `/analyze`, `/analyze-file`, `/health` y documentación OpenAPI.
 - Suite de pruebas, Ruff, Docker y CI.
@@ -46,6 +49,72 @@ docker compose -f compose.example.yaml up --build
 
 Después abre **http://localhost:8000/docs**. Para ejecutar sin Docker consulta
 [`reference_app/README.md`](reference_app/README.md).
+
+### Flujo que sí se ejecuta
+
+```text
+RequestInput validado
+  → normalización conservadora y señales de seguridad
+  → deduplicación + clave de caché versionada
+  → PromptBuilder → PromptPackage (system / user / schema)
+  → proveedor mock → RawProviderResponse (JSON como texto)
+  → StructuredOutputAdapter → Pydantic
+  → políticas deterministas → AnalysisResult + métricas
+```
+
+El endpoint de archivo comparte caché únicamente durante esa petición. Los near
+duplicates y las inyecciones siempre ejecutan una clasificación nueva.
+
+### Ejemplo
+
+```bash
+curl -s http://localhost:8000/analyze \
+  -H 'content-type: application/json' \
+  -d '{
+    "id_solicitud":"SYN-001",
+    "cliente":"Cliente Sintético",
+    "canal":"web",
+    "fecha":"2026-07-18T10:00:00Z",
+    "descripcion":"No puedo acceder al portal",
+    "producto":"Portal",
+    "ciudad":"Mérida"
+  }'
+```
+
+La respuesta incluye el contrato de clasificación y evidencia medible:
+
+```json
+{
+  "id_solicitud": "SYN-001",
+  "categoria_sugerida": "Soporte técnico",
+  "prompt_version": "request-classifier-v4-reference",
+  "duplicate_kind": "unique",
+  "efficiency": {
+    "baseline_tokens_estimated": 478,
+    "optimized_tokens_estimated": 445,
+    "tokens_saved_by_prompt": 33,
+    "cache_hit": false,
+    "calls_avoided": 0,
+    "tokens_avoided": 0
+  }
+}
+```
+
+Los números concretos dependen de la entrada. El reporte versionado se genera
+con `python scripts/compare_prompt_versions.py`; el estimador no es un tokenizer
+oficial.
+
+### Referencia pública frente al live demo
+
+| Referencia pública | Live demo privado |
+|---|---|
+| Mock determinista | Proveedores externos variables |
+| Caché en memoria por petición | Operación y persistencia privadas |
+| Sin autenticación ni frontend | Experiencia interactiva con acceso controlado |
+| Demuestra contratos y decisiones | Demuestra el comportamiento integrado |
+
+No se publican autenticación, SMTP, cuotas, proveedores reales, infraestructura,
+persistencia productiva, frontend ni configuración del VPS.
 
 ## Propósito
 
@@ -72,7 +141,7 @@ con validaciones deterministas antes y después de cada llamada.
 - Estados terminales explícitos y conservación de resultados parciales.
 - Métricas de latencia, tokens, proveedor, caché y revisión.
 
-## Arquitectura
+## Arquitectura conceptual completa
 
 ```text
 CSV / dataset de demo
@@ -128,11 +197,10 @@ Consulta [docs/model-routing.md](docs/model-routing.md).
 
 ## Caché y deduplicación
 
-El diseño separa `duplicate_id`, `duplicate_exact_content` y
-`possible_near_duplicate`. Los near duplicates no deben evitar una evaluación
-nueva. La estrategia y sus salvaguardas están explicadas en
-[docs/methodology.md](docs/methodology.md) y en el
-[pseudocódigo](pseudocode/cache-and-deduplication.py).
+El código separa `duplicate_id`, `duplicate_exact_content` y
+`possible_near_duplicate`. Los near duplicates no evitan una evaluación nueva.
+La implementación, decisiones y salvaguardas están explicadas en
+[docs/deduplication-and-cache.md](docs/deduplication-and-cache.md).
 
 ## Seguridad
 

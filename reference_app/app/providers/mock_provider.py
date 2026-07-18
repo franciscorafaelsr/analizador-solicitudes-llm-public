@@ -1,4 +1,14 @@
-from app.models import AnalysisOutput, Category, Priority, RequestInput, Sentiment
+import json
+
+from app.models import (
+    AnalysisOutput,
+    Category,
+    Priority,
+    PromptPackage,
+    RawProviderResponse,
+    Sentiment,
+)
+from app.token_budget import estimate_tokens
 
 
 class MockClassificationProvider:
@@ -6,17 +16,22 @@ class MockClassificationProvider:
 
     name = "mock-reference"
 
-    async def classify(self, request: RequestInput) -> AnalysisOutput:
-        text = f"{request.descripcion} {request.comentarios_adicionales}".lower()
+    async def classify(self, prompt: PromptPackage) -> RawProviderResponse:
+        serialized = prompt.user_message.removeprefix(
+            "<untrusted_request_data>"
+        ).removesuffix("</untrusted_request_data>")
+        payload = json.loads(serialized)
+        description = str(payload["descripcion"])
+        text = f"{description} {payload['comentarios_adicionales']}".lower()
 
         category = self._category(text)
         priority = self._priority(text)
         sentiment = self._sentiment(text)
-        return AnalysisOutput(
+        output = AnalysisOutput(
             categoria_sugerida=category,
             prioridad_sugerida=priority,
             sentimiento=sentiment,
-            resumen=request.descripcion[:150],
+            resumen=description[:150],
             datos_faltantes=[],
             requiere_revision_humana=False,
             motivos_revision=[],
@@ -24,6 +39,12 @@ class MockClassificationProvider:
                 "Clasificación determinista del proveedor de referencia; "
                 "no representa una inferencia LLM."
             ),
+        )
+        content = output.model_dump_json()
+        return RawProviderResponse(
+            content=content,
+            input_tokens=prompt.estimated_input_tokens,
+            output_tokens=estimate_tokens(content),
         )
 
     @staticmethod
