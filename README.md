@@ -1,21 +1,14 @@
 # Analizador Inteligente de Solicitudes
 
-> [!IMPORTANT]
-> **Proyecto exclusivo para evaluación técnica**
->
-> Este repositorio se publica únicamente para demostrar el diseño,
-> razonamiento y funcionamiento de una solución desarrollada como parte de
-> una prueba técnica.
->
-> No está autorizado para uso en producción, explotación comercial,
-> redistribución, sublicenciamiento, entrenamiento de modelos de IA ni
-> incorporación total o parcial en otros productos.
->
-> El material se proporciona “tal cual”, sin garantías. Consulta
-> [LICENSE_EVALUATION.md](LICENSE_EVALUATION.md).
+Implementación de referencia ejecutable y documentación técnica de una solución
+creada como parte de una evaluación profesional de backend y prompt engineering.
 
-Repositorio documental y demostrativo. La implementación completa, la
-configuración operativa, las credenciales y la infraestructura no se publican.
+**[Ver live demo](https://solicitudes-llm.cirusdev.com/)**
+
+> Este repositorio se comparte con fines de revisión técnica y portafolio. La
+> implementación de producción, las credenciales y la infraestructura operativa
+> permanecen privadas. El código de referencia no está preparado para uso
+> productivo. Consulta [LICENSE](LICENSE) para conocer los términos.
 
 ## Live demo
 
@@ -28,6 +21,31 @@ IA con disponibilidad variable. No introduzcas información personal, secretos
 ni datos reales de clientes.
 
 ![Página actual del live demo](assets/screenshots/live-demo-home.png)
+
+## Implementación de referencia
+
+`reference_app/` contiene una API FastAPI pequeña pero ejecutable que demuestra:
+
+- Validación Pydantic de entradas y salidas.
+- Lectura real de CSV con límites y errores seguros.
+- Separación entre system prompt y datos no confiables.
+- Exclusión de identidad del mensaje enviado al clasificador.
+- Proveedor mock determinista con las categorías públicas.
+- Políticas posteriores para prompt injection y conflictos de prioridad.
+- Endpoints `/analyze`, `/analyze-file`, `/health` y documentación OpenAPI.
+- Suite de pruebas, Ruff, Docker y CI.
+
+El mock sirve para verificar arquitectura y contratos; no mide calidad LLM ni
+replica el routing productivo.
+
+### Ejecutar con Docker
+
+```bash
+docker compose -f compose.example.yaml up --build
+```
+
+Después abre **http://localhost:8000/docs**. Para ejecutar sin Docker consulta
+[`reference_app/README.md`](reference_app/README.md).
 
 ## Propósito
 
@@ -118,11 +136,12 @@ nueva. La estrategia y sus salvaguardas están explicadas en
 
 ## Seguridad
 
-Los controles demostrados incluyen validación de archivos, límites de cuota,
+Los controles del diseño incluyen validación de archivos, límites de cuota,
 separación de instrucciones y datos, detección de inyección, HMAC para
 identidades/códigos, cookies seguras, CSRF, TLS y redacción de logs. Este
 repositorio no contiene SMTP, OTP productivo, tokens, claves, configuración del
-VPS ni código del backend. Consulta [docs/security.md](docs/security.md).
+VPS ni código del backend productivo. Consulta
+[docs/security.md](docs/security.md).
 
 ## Evaluación y resultados
 
@@ -172,15 +191,17 @@ evaluación continua de modelos y controles operativos adicionales.
 
 ```text
 docs/                 Decisiones, metodología, seguridad y evaluación
+reference_app/        API de referencia ejecutable, pruebas y Docker
 schemas/              Contratos públicos de entrada y salida
 examples/             Datos completamente sintéticos
 prompts/              Prompt v4 sanitizado
 pseudocode/           Referencias no ejecutables de diseño
 assets/screenshots/   Capturas actuales del live demo
+compose.example.yaml  Ejecución local del showcase
 ```
 
-No se ofrece un backend ejecutable ni instrucciones para reconstruir el sistema
-privado.
+La API de referencia es intencionalmente acotada y no permite reconstruir el
+sistema privado.
 
 ## Licencia y restricciones
 

@@ -9,6 +9,10 @@ Esta documentación está alineada con el commit privado
 credenciales, archivos de despliegue ni detalles suficientes para reconstruir
 el servicio privado.
 
+`reference_app/` implementa una porción vertical del flujo con FastAPI, Pydantic,
+CSV, prompt builder, policy enforcer y un proveedor mock. No incluye la
+orquestación, persistencia, autenticación ni proveedores del live demo.
+
 ## Flujo lógico
 
 1. La capa web recibe un dataset de demostración o un CSV limitado.
@@ -56,3 +60,15 @@ ya obtenidos y exponer total esperado, procesado y pendiente.
 La topología actual favorece una demostración reproducible y de bajo costo. Un
 sistema productivo necesitaría persistencia administrada, colas distribuidas,
 alta disponibilidad, observabilidad central y controles formales de secretos.
+
+## Mapeo hacia el código de referencia
+
+| Evidencia | Archivo |
+|---|---|
+| Contratos | `reference_app/app/models.py` |
+| CSV | `reference_app/app/csv_reader.py` |
+| Separación prompt/datos | `reference_app/app/prompt_builder.py` |
+| Policy enforcer | `reference_app/app/policy.py` |
+| Abstracción de proveedor | `reference_app/app/providers/base.py` |
+| Mock determinista | `reference_app/app/providers/mock_provider.py` |
+| API/OpenAPI | `reference_app/app/main.py` |

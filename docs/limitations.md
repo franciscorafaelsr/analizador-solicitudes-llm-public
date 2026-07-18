@@ -10,4 +10,6 @@
 - La detección de duplicados basada en similitud puede producir falsos
   positivos o negativos y debe evaluarse con datos representativos.
 - La caché exige invalidación estricta cuando cambian prompt, esquema o política.
-- Este repositorio no permite ejecutar ni reconstruir el backend privado.
+- La API pública usa reglas deterministas y no mide la calidad de un LLM.
+- El código de referencia puede ejecutarse, pero no reconstruye el backend
+  privado, su frontend ni su operación productiva.
