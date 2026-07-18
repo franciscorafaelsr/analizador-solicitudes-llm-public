@@ -22,6 +22,12 @@ ni datos reales de clientes.
 
 ![Página actual del live demo](assets/screenshots/live-demo-home.png)
 
+### Recorrido en video
+
+[![Reproducir el recorrido del Analizador Inteligente de Solicitudes](https://i.ytimg.com/vi/xZfDQavTT1g/hqdefault.jpg)](https://www.youtube.com/watch?v=xZfDQavTT1g)
+
+**[Ver la navegación completa de la plataforma en YouTube](https://www.youtube.com/watch?v=xZfDQavTT1g)**
+
 ## Implementación de referencia
 
 `reference_app/` contiene una API FastAPI pequeña pero ejecutable que demuestra:
